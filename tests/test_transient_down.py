@@ -85,6 +85,7 @@ def test_nonzero_coupling_uses_minipole_and_frozen_lesser_current():
         mpm_fit_abs_tol=1e-3,
         mpm_fit_rel_tol=0.5,
         current_energy_batch=7,
+        lesser_fit_abs_tol=4e-6,
     )
     result = current_all(sys, t_max=0.01, n_t=2, omega_int_n_omega=21)
     assert result.diagnostics["sigma_poles"] > 0

@@ -22,7 +22,7 @@ from tests.test_frozen_scba import make_system
 
 def make_square_system(**changes):
     values = dict(
-        pulse_protocol="square", pulse_duration=0.4, scba_mode="weak_born"
+        pulse_protocol="square", pulse_duration=0.4, scba_mode="self_consistent"
     )
     values.update(changes)
     return make_system(**values)
@@ -30,7 +30,7 @@ def make_square_system(**changes):
 
 def test_square_stationary_reference_and_two_pole_hierarchies():
     square = make_square_system()
-    upward = make_system(pulse_protocol="upward", scba_mode="weak_born")
+    upward = make_system(pulse_protocol="upward", scba_mode="self_consistent")
     square.solve_stationary()
     upward.solve_stationary()
     assert not square.frozen_scba().reference_is_biased

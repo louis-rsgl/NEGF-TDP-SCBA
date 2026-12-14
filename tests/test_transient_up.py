@@ -20,7 +20,7 @@ from tests.test_frozen_scba import make_system
 def make_upward_system(**changes):
     return make_system(
         pulse_protocol="upward",
-        scba_mode="weak_born",
+        scba_mode="self_consistent",
         **changes,
     )
 
@@ -126,7 +126,7 @@ def test_upward_current_dispatch_boundaries_and_mismatch_rejection():
     )
     assert result.diagnostics["pulse_protocol"] == "upward"
     assert result.diagnostics["stationary_reference"] == "unbiased"
-    assert result.diagnostics["stationary_approximation"] == "weak_born"
+    assert result.diagnostics["stationary_approximation"] == "self_consistent"
     assert result.diagnostics["transient_approximation"] == (
         "frozen electron-phonon self-energy"
     )

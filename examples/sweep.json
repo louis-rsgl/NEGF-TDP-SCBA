@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "base_config": "square.json",
+  "parameters": {"phonon.coupling_meV": [0.0, 0.1]}
+}

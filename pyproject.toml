@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frozen-scba"
+version = "0.1.0"
+description = "Stationary self-consistent Born approximation and frozen-phonon pulse transport"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.15",
+    "matplotlib>=3.8",
+    "mini_pole @ git+https://github.com/Green-Phys/MiniPole.git@15e4a541d652d2584fd4680413d11b5571f78d9b",
+]
+
+[project.scripts]
+frozen-scba = "frozen_scba.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["frozen_scba", "backend"]
+py-modules = ["runner"]

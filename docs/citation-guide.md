@@ -14,13 +14,12 @@ software when using this code.
 | Frozen-SCBA square-pulse extension | Rossignol and Guo frozen-SCBA method publication | **TODO:** DOI/arXiv/journal metadata are absent; also cite Maciejko--Wang--Guo and MPM when applicable |
 | Stationary Born/SCBA approximation by itself | Appropriate foundational electron--phonon Born/SCBA source | **TODO:** authors should designate the canonical source; do not cite this repository as the origin of SCBA |
 | SciPy AAA fallback or the repository's causal refit adaptation | Appropriate AAA source plus any publication that establishes the adaptation | **TODO:** canonical attribution and novelty status are not recorded |
-| Reproducing an archived parameter sweep | Relevant method citations plus the exact software commit and `run_info.json` | No external benchmark paper is identified in the repository |
+| Reproducing an archived parameter sweep | Relevant method citations plus the exact software commit and `config.json` and `provenance.json` | No external benchmark paper is identified in the repository |
 
 ## If you use the software
 
 Use [`CITATION.cff`](../CITATION.cff) and record the Git commit. There is no
-software release version, archived software DOI, or license file in the current
-repository. Replace the repository-only citation with a release DOI when the
+archived software DOI. The code is released under the MIT License. Replace the repository-only citation with a release DOI when the
 authors create one. Also cite every scientific method material to the result;
 using the code does not replace method citations.
 
@@ -50,7 +49,7 @@ device model, lead spectrum, or dynamical self-energy without new evidence.
   title     = {NEGF-TDPSCBA: Time-Dependent Quantum Transport with Frozen-SCBA Phonons},
   year      = {2026},
   publisher = {GitHub},
-  url       = {https://github.com/louis-rsgl/NEGF-TDPSCBA},
+  url       = {https://github.com/louis-rsgl/NEGF-TDP-SCBA},
   note      = {Cite the exact Git commit; release DOI not yet available}
 }
 ```

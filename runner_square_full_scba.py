@@ -19,10 +19,10 @@ def configure() -> None:
     runner.CONTINUE_ON_FAILURE = True
 
 
-def main() -> None:
+def main() -> int:
     configure()
-    runner.main()
+    return runner.main()
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -72,7 +72,7 @@ def test_g_zero_stationary_solution_and_frozen_arrays():
 
 
 def test_upward_stationary_reference_is_unbiased():
-    sys = make_system(pulse_protocol="upward", scba_mode="weak_born")
+    sys = make_system(pulse_protocol="upward", scba_mode="self_consistent")
     sys.solve_stationary()
     frozen = sys.frozen_scba()
     gamma_total = sum(sys.Gamma0(lead) for lead in sys.lead_names)
@@ -91,7 +91,7 @@ def test_upward_stationary_reference_is_unbiased():
 def test_upward_unbiased_lesser_fdt_and_nonthermal_N0():
     sys = make_system(
         pulse_protocol="upward",
-        scba_mode="weak_born",
+        scba_mode="self_consistent",
         ETA=1e-8,
         N0=0.37,
     )

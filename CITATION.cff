@@ -9,12 +9,11 @@ authors:
     given-names: Louis
   - family-names: Guo
     given-names: Hong
-repository-code: "https://github.com/louis-rsgl/NEGF-TDPSCBA"
+repository-code: "https://github.com/louis-rsgl/NEGF-TDP-SCBA"
 abstract: >-
   Python implementation of time-dependent nonequilibrium Green-function
   transport for a scalar electronic level with Lorentzian finite-bandwidth
-  leads and one stationary phonon mode. Stationary weak-Born or
-  self-consistent-Born electron-phonon kernels are frozen during downward,
+  leads and one stationary phonon mode. Stationary self-consistent-Born electron-phonon kernels are frozen during downward,
   upward, and square voltage pulses; the retarded sector uses a validated
   minimal-pole representation.
 keywords:

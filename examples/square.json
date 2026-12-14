@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "gamma_eV": 0.002,
+  "device": {"level_meV": 0.2, "pulse_shift_meV": 0.8, "eta_meV": 0.002},
+  "leads": {
+    "L": {
+      "linewidth_meV": 0.8, "bandwidth_meV": 6.0, "pulse_shift_meV": 1.4,
+      "chemical_potential_meV": 0.0, "inverse_temperature_per_eV": 1000.0
+    },
+    "R": {
+      "linewidth_meV": 1.2, "bandwidth_meV": 6.0, "pulse_shift_meV": 0.0,
+      "chemical_potential_meV": 0.0, "inverse_temperature_per_eV": 1000.0
+    }
+  },
+  "phonon": {"energy_meV": 0.6, "coupling_meV": 0.1, "inverse_temperature_per_eV": 5000.0},
+  "pulse": {"protocol": "square", "duration_ps": 0.13164239138095136, "square_method": "modal", "eta_treatment": "absorbing"},
+  "stationary_grid": {"min_meV": -40.0, "max_meV": 40.0, "points": 1001},
+  "time": {"end_ps": 0.2632847827619027, "points": 81},
+  "numerics": {"scba_mixing": 0.5, "current_quadrature": "simpson", "lesser_fit_abs_tolerance_meV": 0.000002}
+}

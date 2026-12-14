@@ -45,7 +45,7 @@ def test_g_zero_cache_has_two_maciejko_poles():
 
 
 def test_upward_cache_activates_three_biased_poles_and_residues():
-    sys = make_system(pulse_protocol="upward", scba_mode="weak_born")
+    sys = make_system(pulse_protocol="upward", scba_mode="self_consistent")
     sys.solve_stationary()
     cache = sys.prepare_poles()
     assert cache.n_sigma_poles == 0
@@ -146,8 +146,9 @@ def test_upward_nonzero_coupling_reconstructs_both_propagators():
     pytest.importorskip("mini_pole")
     sys = make_system(
         pulse_protocol="upward",
-        scba_mode="weak_born",
+        scba_mode="self_consistent",
         g_q=0.02,
+        scba_max_iter=60,
         n_w_scba=121,
         mpm_n_iw=128,
         mpm_tol=1e-6,
