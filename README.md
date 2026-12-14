@@ -52,7 +52,7 @@ $$
 \Sigma_{\rm ph}^>(E)&=g_q^2[(N_0+1)G^>(E-\omega_q)+N_0G^>(E+\omega_q)],\\
 \Gamma_{\rm ph}(E)&=i(\Sigma_{\rm ph}^>-\Sigma_{\rm ph}^<),\\
 \Sigma_{\rm ph}^R(E)&=-\frac{2g_q^2n_{\rm stat}}{\omega_q}
- +\operatorname{PV}\int\frac{dE'}{2\pi}\frac{\Gamma_{\rm ph}(E')}{E-E'}
+ +\mathrm{PV}\int\frac{dE'}{2\pi}\frac{\Gamma_{\rm ph}(E')}{E-E'}
  -\frac{i}{2}\Gamma_{\rm ph}(E),&
  n_{\rm stat}&=\int\frac{dE}{2\pi}(-iG^<(E)).
 \end{aligned}
@@ -104,17 +104,26 @@ $$
 
 These two contributions come from inserting the frozen lead and phonon lesser sources separately in the transient Keldysh convolution $G^R\Sigma^<G^A$. The code applies the configured quadrature on the unshifted source grid.
 
-Each lead current consists of direct injection and a history contraction. Let $a_\lambda$ be the dot response to source $\lambda$ in the rational current history. The current history $b_{\alpha\lambda}$ is evaluated at the lower Lorentzian pole $-iW$ in lead $\alpha$'s frame. Within one segment it obeys $\dot b=i(x+u_\lambda-s\Delta_\alpha+iW)b+a_\lambda$, initialized with the stationary history and propagated across the same switches. Conjugation reflects this history to the upper pole used in the current. With $\tilde F_{\rm ph}$ the accepted lesser spectrum fit,
+Each lead current consists of direct injection and a history contraction. Let $a_\lambda$ be the dot response to source $\lambda$ in the rational current history. The current history $b_{\alpha\lambda}$ is evaluated at the lower Lorentzian pole $-iW$ in lead $\alpha$'s frame. Within one segment it obeys $\dot b=i(x+u_\lambda-s\Delta_\alpha+iW)b+a_\lambda$, initialized with the stationary history and propagated across the same switches. Conjugation reflects this history to the upper pole used in the current. Let $\tilde F_{\rm ph}$ be the accepted lesser spectrum fit. Write the three contributions as
 
 $$
-\begin{aligned}
-J_\alpha(t)=-2e\,\operatorname{Im}\Bigg[&
-    \int dE\,w_\alpha(E)A_\alpha(t,E)
-    + i c_\alpha \sum_\lambda\int dE\,w_\lambda(E)
-           a_\lambda(t,E)b_{\alpha\lambda}(t,E)^*\\
-    &+ i c_\alpha\int\frac{dx}{2\pi}\,\tilde F_{\rm ph}(x)
-           a_{\rm ph}(t,x)b_{\alpha,\rm ph}(t,x)^*\Bigg].
-\end{aligned}
+Q_{\alpha,\mathrm{inj}}(t)=\int dE\,w_\alpha(E)A_\alpha(t,E).
+$$
+
+$$
+Q_{\alpha,\mathrm{leads}}(t)=i c_\alpha \sum_\lambda\int dE\,w_\lambda(E)
+a_\lambda(t,E)b_{\alpha\lambda}(t,E)^{\ast}.
+$$
+
+$$
+Q_{\alpha,\mathrm{ph}}(t)=i c_\alpha\int\frac{dx}{2\pi}\,\tilde F_{\rm ph}(x)
+a_{\rm ph}(t,x)b_{\alpha,\rm ph}(t,x)^{\ast}.
+$$
+
+$$
+J_\alpha(t)=-2e\,\mathrm{Im}\!\left[
+Q_{\alpha,\mathrm{inj}}(t)+Q_{\alpha,\mathrm{leads}}(t)+Q_{\alpha,\mathrm{ph}}(t)
+\right].
 $$
 
 The sum over $\lambda$ here runs over electronic leads. The two phonon shifts are already present in $\tilde F_{\rm ph}(x)$, and the phonon history has zero lead-source voltage. The outer Lorentzian integrals in the history term reduce to an upper-half-plane residue. Lead source integrals use real-axis quadrature, and the remaining phonon source integral uses Fourier residues. This evaluates $J_L$, $J_R$, and $J_L+J_R$ without storing a two-energy history.
@@ -125,7 +134,7 @@ With the absorber, $-i\eta$ contributes $-2\eta n$ to $dn/dt$ in backend units, 
 
 ## Energy–time diagnostics
 
-The horizontal axis is observation time and the vertical axis is unshifted source energy $E$. The $A_L$, $A_R$ panels show $\operatorname{Im} A_\alpha$ and $|A_\alpha|$. Here $A_\alpha$ is the complex source amplitude from the pulse transform. For the legacy residue square pulse, maps reuse its residue history after turn-off.
+The horizontal axis is observation time and the vertical axis is unshifted source energy $E$. The $A_L$, $A_R$ panels show $\mathrm{Im} A_\alpha$ and $|A_\alpha|$. Here $A_\alpha$ is the complex source amplitude from the pulse transform. For the legacy residue square pulse, maps reuse its residue history after turn-off.
 
 For the consistent modal absorber, use channels $\lambda=L,R,-,+$ with weights above and dot amplitude $a_\lambda$, including the $E\mp\omega_q$ shifts in the two phonon channels. Then $\rho_\lambda=w_\lambda|a_\lambda|^2$ and $\rho=\sum_\lambda\rho_\lambda$. The sum over lead channels gives $\rho_{\rm leads}$ and the sum over phonon channels gives $\rho_{\rm ph}$. Integrating these densities gives the corresponding scalar occupations.
 
@@ -136,11 +145,11 @@ $$
 \dot a_\lambda
  &= i(x_\lambda+u_\lambda-M_{dd})a_\lambda-i\sum_j y_{j\lambda}-i,\\
 \dot\rho_{\rm analytic}
- &= \sum_\lambda 2w_\lambda\operatorname{Re}(a_\lambda^*\dot a_\lambda).
+ &= \sum_\lambda 2w_\lambda\mathrm{Re}(a_\lambda^*\dot a_\lambda).
 \end{aligned}
 $$
 
-The source term gives $I_\lambda=-2w_\lambda\operatorname{Im}a_\lambda$. The memory terms give $B_{j\lambda}=-2w_\lambda\operatorname{Im}(a_\lambda^*y_{j\lambda})$. With this sign convention the mapped densities are
+The source term gives $I_\lambda=-2w_\lambda\mathrm{Im}a_\lambda$. The memory terms give $B_{j\lambda}=-2w_\lambda\mathrm{Im}(a_\lambda^*y_{j\lambda})$. With this sign convention the mapped densities are
 
 $$
 \begin{aligned}
